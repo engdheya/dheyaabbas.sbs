@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — DHEYA ABBAS Admin</title>
+  <meta name="description" content="Administration area for dheyaabbas.sbs.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0C1320">
+
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div>
+        <a class="brand" href="/" aria-label="Dheya Abbas — site">
+          <svg class="brand__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="12" y1="2.5" x2="12" y2="21.5" stroke-width="1.2"/>
+            <path d="M12 5.5 20.5 21.5M12 5.5 3.5 21.5" stroke-width="1.2" stroke-linecap="square"/>
+            <circle cx="12" cy="9.5" r="2.4" stroke-width="1.2"/>
+          </svg>
+          <span>DHEYA ABBAS</span>
+        </a>
+        <p class="tiny faint" style="margin:.6rem 0 0;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase">Control room</p>
+      </div>
+
+      <nav class="admin-sidebar__section" aria-label="Admin sections">
+        <p class="admin-sidebar__label">Manage</p>
+        <a class="admin-nav-link" href="/admin/" aria-current="page">
+          <span>Dashboard <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· لوحة المعاينة</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/articles.html">
+          <span>Articles <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· المقالات</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/projects.html">
+          <span>Projects <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· المشاريع</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/advertisements.html">
+          <span>Advertisements <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· الإعلانات</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/categories.html">
+          <span>Categories & tags <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· التصنيفات</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/messages.html">
+          <span>Messages <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· الرسائل</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/settings.html">
+          <span>Settings & SEO <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· الإعدادات</span></span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar__section">
+        <p class="admin-sidebar__label">Site</p>
+        <a class="admin-nav-link" href="/" target="_blank" rel="noopener">
+          <span>View website <span class="faint">↗</span></span>
+        </a>
+        <a class="admin-nav-link" href="/ar/" target="_blank" rel="noopener">
+          <span>View Arabic site <span class="faint">↗</span></span>
+        </a>
+      </div>
+
+      <div class="admin-sidebar__foot">
+        <p class="tiny faint" style="margin:0 0 .6rem">Signed in as<br><span data-user-email>—</span></p>
+        <button class="btn btn--sm btn--block" type="button" data-signout>Sign out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="cluster" style="gap:.75rem">
+          <button class="icon-btn admin-mobile-toggle" type="button" data-admin-menu aria-label="Open menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <h1>Dashboard</h1>
+            <p class="tiny faint" style="margin:0">Live counts from the database — nothing is estimated.</p>
+          </div>
+        </div>
+        <div class="admin-topbar__right">
+          <span class="admin-user"><span class="admin-user__dot" aria-hidden="true"></span>
+            <span data-user-email>—</span></span>
+        </div>
+      </header>
+
+      <main class="admin-content">
+
+        <div class="notice notice--warn" data-setup-notice hidden>
+          <div><strong>Supabase is not configured yet.</strong>
+            Counts below will stay at zero until <code>assets/js/config.js</code> holds a project URL and
+            publishable key. See <code>docs/SUPABASE_SETUP.md</code> in the project files.</div>
+        </div>
+
+        <section aria-labelledby="stats-heading">
+          <h2 id="stats-heading" class="sr-only">Key figures</h2>
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat__label">Published articles</span>
+              <span class="stat__value" data-stat="published">—</span>
+              <span class="stat__note">Visible to visitors</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Drafts</span>
+              <span class="stat__value" data-stat="drafts">—</span>
+              <span class="stat__note">Not public</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Scheduled</span>
+              <span class="stat__value" data-stat="scheduled">—</span>
+              <span class="stat__note">Published in the future</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Projects</span>
+              <span class="stat__value" data-stat="projects">—</span>
+              <span class="stat__note">All records</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Unread messages</span>
+              <span class="stat__value" data-stat="messages">—</span>
+              <span class="stat__note">Status: new</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Live ads</span>
+              <span class="stat__value" data-stat="advertisements">—</span>
+              <span class="stat__note">Active and in date</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="editor-grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+          <section class="panel">
+            <div class="panel__head">
+              <h2>Recent articles</h2>
+              <a class="arrow-link" href="/admin/articles.html" style="font-size:var(--fs-200)">Manage all</a>
+            </div>
+            <div class="panel__body panel__body--flush" data-recent-articles>
+              <p class="muted" style="padding:1.5rem;color:var(--ink-dim)">Loading…</p>
+            </div>
+          </section>
+
+          <div style="display:grid;gap:1rem;align-content:start">
+            <section class="panel">
+              <div class="panel__head"><h2>Quick actions</h2></div>
+              <div class="panel__body" style="display:grid;gap:.5rem">
+                <a class="btn btn--sm btn--primary btn--block" href="/admin/article-editor.html">New article</a>
+                <a class="btn btn--sm btn--block" href="/admin/projects.html">Manage projects</a>
+                <a class="btn btn--sm btn--block" href="/admin/advertisements.html">Manage advertisements</a>
+                <a class="btn btn--sm btn--block" href="/admin/settings.html">Site settings &amp; SEO</a>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel__head"><h2>Reading activity</h2></div>
+              <div class="panel__body">
+                <p class="tiny faint" style="margin:0 0 .6rem">
+                  Total article views recorded by the database counter.
+                  <strong>No analytics service is installed</strong> — this is the only traffic figure the
+                  site can honestly report.
+                </p>
+                <p style="font-size:1.6rem;margin:0;font-variant-numeric:tabular-nums" data-stat="views">—</p>
+              </div>
+            </section>
+          </div>
+        </div>
+    
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/markdown.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/vendor/supabase.js"></script>
+  <script src="/assets/js/supabase.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/admin-overview.js" defer></script>
+</body>
+</html>

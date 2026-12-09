@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article editor — DHEYA ABBAS Admin</title>
+  <meta name="description" content="Administration area for dheyaabbas.sbs.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0C1320">
+
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div>
+        <a class="brand" href="/" aria-label="Dheya Abbas — site">
+          <svg class="brand__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="12" y1="2.5" x2="12" y2="21.5" stroke-width="1.2"/>
+            <path d="M12 5.5 20.5 21.5M12 5.5 3.5 21.5" stroke-width="1.2" stroke-linecap="square"/>
+            <circle cx="12" cy="9.5" r="2.4" stroke-width="1.2"/>
+          </svg>
+          <span>DHEYA ABBAS</span>
+        </a>
+        <p class="tiny faint" style="margin:.6rem 0 0;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase">Control room</p>
+      </div>
+
+      <nav class="admin-sidebar__section" aria-label="Admin sections">
+        <p class="admin-sidebar__label">Manage</p>
+        <a class="admin-nav-link" href="/admin/">
+          <span>Dashboard <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· لوحة المعاينة</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/articles.html" aria-current="page">
+          <span>Articles <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· المقالات</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/projects.html">
+          <span>Projects <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· المشاريع</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/advertisements.html">
+          <span>Advertisements <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· الإعلانات</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/categories.html">
+          <span>Categories & tags <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· التصنيفات</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/messages.html">
+          <span>Messages <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· الرسائل</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/settings.html">
+          <span>Settings & SEO <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· الإعدادات</span></span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar__section">
+        <p class="admin-sidebar__label">Site</p>
+        <a class="admin-nav-link" href="/" target="_blank" rel="noopener">
+          <span>View website <span class="faint">↗</span></span>
+        </a>
+        <a class="admin-nav-link" href="/ar/" target="_blank" rel="noopener">
+          <span>View Arabic site <span class="faint">↗</span></span>
+        </a>
+      </div>
+
+      <div class="admin-sidebar__foot">
+        <p class="tiny faint" style="margin:0 0 .6rem">Signed in as<br><span data-user-email>—</span></p>
+        <button class="btn btn--sm btn--block" type="button" data-signout>Sign out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="cluster" style="gap:.75rem">
+          <button class="icon-btn admin-mobile-toggle" type="button" data-admin-menu aria-label="Open menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <h1>Article editor</h1>
+            <p class="tiny faint" style="margin:0">Bilingual content, Markdown, publishing state.</p>
+          </div>
+        </div>
+        <div class="admin-topbar__right">
+          <span class="admin-user"><span class="admin-user__dot" aria-hidden="true"></span>
+            <span data-user-email>—</span></span>
+        </div>
+      </header>
+
+      <main class="admin-content">
+
+        <form data-article-form novalidate>
+          <div class="editor-grid">
+            <div class="editor-main">
+
+              <section class="panel">
+                <div class="panel__head">
+                  <h2>Content</h2>
+                  <div class="editor-stats">
+                    <span data-wordcount>0 words</span>
+                    <span data-readtime>1 min read</span>
+                  </div>
+                </div>
+                <div class="panel__body">
+                  <div class="lang-tabs" role="tablist" aria-label="Content language">
+                    <button class="lang-tab" type="button" role="tab" id="tab-en" aria-selected="true"
+                            aria-controls="pane-en" data-lang-tab="en">English</button>
+                    <button class="lang-tab" type="button" role="tab" id="tab-ar" aria-selected="false"
+                            aria-controls="pane-ar" data-lang-tab="ar" style="font-family:var(--font-arabic)">العربية</button>
+                  </div>
+
+                  <div class="lang-pane" id="pane-en" role="tabpanel" aria-labelledby="tab-en" data-lang-pane="en" dir="ltr">
+                    <div class="field">
+                      <label for="title_en">Title (English) <span class="req">*</span></label>
+                      <input class="editor-title-input" id="title_en" name="title_en" type="text"
+                             required maxlength="140" data-title="en" placeholder="Article title">
+                    </div>
+                    <div class="field mt-5">
+                      <label for="excerpt_en">Summary (English)</label>
+                      <textarea class="textarea" id="excerpt_en" name="excerpt_en" rows="2" maxlength="400"
+                                data-excerpt="en" placeholder="One or two sentences shown in listings."></textarea>
+                      <p class="field__hint">Up to 400 characters. Used in cards and meta descriptions.</p>
+                    </div>
+                    <div class="field mt-5">
+                      <label for="content_en">Body (English, Markdown)</label>
+                      <div class="markdown-bar" data-mdbar="en">
+                        <button type="button" data-md="h2" title="Heading">H2</button>
+                        <button type="button" data-md="bold" title="Bold"><strong>B</strong></button>
+                        <button type="button" data-md="italic" title="Italic"><em>I</em></button>
+                        <button type="button" data-md="link" title="Link">link</button>
+                        <button type="button" data-md="code" title="Inline code">code</button>
+                        <button type="button" data-md="pre" title="Code block">```</button>
+                        <button type="button" data-md="ul" title="Bullet list">list</button>
+                        <button type="button" data-md="quote" title="Quote">quote</button>
+                        <button type="button" data-md="table" title="Table">table</button>
+                      </div>
+                      <textarea class="editor-textarea" id="content_en" name="content_en" data-content="en"
+                                spellcheck="true" placeholder="## Section heading&#10;&#10;Paragraph text…"></textarea>
+                    </div>
+                  </div>
+
+                  <div class="lang-pane" id="pane-ar" role="tabpanel" aria-labelledby="tab-ar" data-lang-pane="ar" dir="rtl" hidden>
+                    <div class="field">
+                      <label for="title_ar">العنوان (بالعربية) <span class="req">*</span></label>
+                      <input class="editor-title-input" id="title_ar" name="title_ar" type="text"
+                             required maxlength="140" data-title="ar" placeholder="عنوان المقال" dir="rtl">
+                    </div>
+                    <div class="field mt-5">
+                      <label for="excerpt_ar">ملخص (بالعربية)</label>
+                      <textarea class="textarea" id="excerpt_ar" name="excerpt_ar" rows="2" maxlength="400"
+                                data-excerpt="ar" placeholder="جملة أو جملتان تظهران في القوائم." dir="rtl"></textarea>
+                    </div>
+                    <div class="field mt-5">
+                      <label for="content_ar">المحتوى (بالعربية، Markdown)</label>
+                      <div class="markdown-bar" data-mdbar="ar">
+                        <button type="button" data-md="h2">H2</button>
+                        <button type="button" data-md="bold"><strong>B</strong></button>
+                        <button type="button" data-md="italic"><em>I</em></button>
+                        <button type="button" data-md="link">link</button>
+                        <button type="button" data-md="code">code</button>
+                        <button type="button" data-md="pre">```</button>
+                        <button type="button" data-md="ul">list</button>
+                        <button type="button" data-md="quote">quote</button>
+                      </div>
+                      <textarea class="editor-textarea" id="content_ar" name="content_ar" data-content="ar"
+                                dir="rtl" placeholder="## عنوان فرعي&#10;&#10;نص الفقرة…"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel__head">
+                  <h2>Preview</h2>
+                  <div class="cluster">
+                    <button class="btn btn--sm" type="button" data-toggle-preview aria-expanded="false">Show preview</button>
+                  </div>
+                </div>
+                <div class="panel__body" data-preview-wrap hidden>
+                  <div class="preview-panel prose" data-preview></div>
+                </div>
+              </section>
+
+            </div>
+
+            <aside class="editor-side">
+              <section class="panel">
+                <div class="panel__head"><h2>Publishing</h2></div>
+                <div class="panel__body" style="display:grid;gap:1rem">
+                  <div class="field">
+                    <label for="status">Status</label>
+                    <select class="select" id="status" name="status" data-status-select>
+                      <option value="draft">Draft</option>
+                      <option value="published">Published</option>
+                      <option value="archived">Archived</option>
+                    </select>
+                    <p class="field__hint">A future publish date keeps it scheduled until that moment.</p>
+                  </div>
+                  <div class="field">
+                    <label for="published_at">Publish date &amp; time</label>
+                    <input class="input" id="published_at" name="published_at" type="datetime-local">
+                    <p class="field__hint">Leave empty for drafts. Required when publishing.</p>
+                  </div>
+                  <label class="cluster" style="gap:.6rem;cursor:pointer">
+                    <input type="checkbox" id="is_featured" name="is_featured" style="width:16px;height:16px;accent-color:var(--violet)">
+                    <span style="font-size:var(--fs-300)">Feature on the home page</span>
+                  </label>
+                  <label class="cluster" style="gap:.6rem;cursor:pointer">
+                    <input type="checkbox" id="is_starter_example" name="is_starter_example" style="width:16px;height:16px;accent-color:var(--violet)">
+                    <span style="font-size:var(--fs-300)">Example row (must stay a draft)</span>
+                  </label>
+                  <p class="notice notice--warn tiny" data-example-notice hidden>
+                    <span>This row is flagged as an example. It cannot be published until the flag is
+                      cleared — edit it into a real article, or delete it.</span>
+                  </p>
+                  <div class="field">
+                    <label for="slug">URL slug</label>
+                    <input class="input" id="slug" name="slug" type="text" pattern="[a-z0-9-]+"
+                           placeholder="auto-generated" data-slug>
+                    <p class="field__hint">Lowercase, hyphens only. Must be unique.</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel__head"><h2>Classification</h2></div>
+                <div class="panel__body" style="display:grid;gap:1rem">
+                  <div class="field">
+                    <label for="category_id">Category</label>
+                    <select class="select" id="category_id" name="category_id" data-category-select>
+                      <option value="">—</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="tags">Tags</label>
+                    <input class="input" id="tags" name="tags" type="text" placeholder="architecture, security"
+                           data-tags>
+                    <p class="field__hint">Comma separated. Existing tags are matched; new ones are created.</p>
+                  </div>
+                  <div class="field">
+                    <label for="reading_time">Reading time (minutes)</label>
+                    <input class="input" id="reading_time" name="reading_time" type="number" min="1" max="120"
+                           value="1" data-reading-time>
+                    <p class="field__hint">Suggested automatically from the longer language version; adjust if needed.</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel__head"><h2>Cover image</h2></div>
+                <div class="panel__body" style="display:grid;gap:.75rem">
+                  <div class="dropzone" tabindex="0" role="button" data-dropzone
+                       data-bucket="article-covers" data-prefix="covers"
+                       aria-label="Upload cover image">
+                    <img data-preview alt="" hidden>
+                    <span data-label>Drop an image, or click to choose (max 5 MB)</span>
+                    <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+                  </div>
+                  <div class="field">
+                    <label for="cover_image_url">Or paste an image URL</label>
+                    <input class="input" id="cover_image_url" name="cover_image_url" type="url" data-cover-url>
+                  </div>
+                  <div class="form-row" style="grid-template-columns:1fr">
+                    <div class="field">
+                      <label for="cover_alt_en">Alt text (English)</label>
+                      <input class="input" id="cover_alt_en" name="cover_alt_en" type="text" maxlength="160">
+                    </div>
+                    <div class="field">
+                      <label for="cover_alt_ar">Alt text (Arabic)</label>
+                      <input class="input" id="cover_alt_ar" name="cover_alt_ar" type="text" maxlength="160" dir="rtl">
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div style="display:grid;gap:.5rem">
+                <button class="btn btn--primary btn--block" type="submit" data-save>Save article</button>
+                <a class="btn btn--block" href="/admin/articles.html">Back to list</a>
+                <p class="form-status" data-form-status role="status" hidden></p>
+              </div>
+            </aside>
+          </div>
+        </form>
+    
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/markdown.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/vendor/supabase.js"></script>
+  <script src="/assets/js/supabase.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/admin-articles.js" defer></script>
+</body>
+</html>

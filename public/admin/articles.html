@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles — DHEYA ABBAS Admin</title>
+  <meta name="description" content="Administration area for dheyaabbas.sbs.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0C1320">
+
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div>
+        <a class="brand" href="/" aria-label="Dheya Abbas — site">
+          <svg class="brand__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="12" y1="2.5" x2="12" y2="21.5" stroke-width="1.2"/>
+            <path d="M12 5.5 20.5 21.5M12 5.5 3.5 21.5" stroke-width="1.2" stroke-linecap="square"/>
+            <circle cx="12" cy="9.5" r="2.4" stroke-width="1.2"/>
+          </svg>
+          <span>DHEYA ABBAS</span>
+        </a>
+        <p class="tiny faint" style="margin:.6rem 0 0;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase">Control room</p>
+      </div>
+
+      <nav class="admin-sidebar__section" aria-label="Admin sections">
+        <p class="admin-sidebar__label">Manage</p>
+        <a class="admin-nav-link" href="/admin/">
+          <span>Dashboard <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· لوحة المعاينة</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/articles.html" aria-current="page">
+          <span>Articles <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· المقالات</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/projects.html">
+          <span>Projects <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· المشاريع</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/advertisements.html">
+          <span>Advertisements <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· الإعلانات</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/categories.html">
+          <span>Categories & tags <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· التصنيفات</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/messages.html">
+          <span>Messages <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· الرسائل</span></span>
+        </a>
+        <a class="admin-nav-link" href="/admin/settings.html">
+          <span>Settings & SEO <span class="faint" style="font-family:var(--font-arabic);font-size:.8em">· الإعدادات</span></span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar__section">
+        <p class="admin-sidebar__label">Site</p>
+        <a class="admin-nav-link" href="/" target="_blank" rel="noopener">
+          <span>View website <span class="faint">↗</span></span>
+        </a>
+        <a class="admin-nav-link" href="/ar/" target="_blank" rel="noopener">
+          <span>View Arabic site <span class="faint">↗</span></span>
+        </a>
+      </div>
+
+      <div class="admin-sidebar__foot">
+        <p class="tiny faint" style="margin:0 0 .6rem">Signed in as<br><span data-user-email>—</span></p>
+        <button class="btn btn--sm btn--block" type="button" data-signout>Sign out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="cluster" style="gap:.75rem">
+          <button class="icon-btn admin-mobile-toggle" type="button" data-admin-menu aria-label="Open menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <h1>Articles</h1>
+            <p class="tiny faint" style="margin:0">Create, edit, publish, schedule and remove articles.</p>
+          </div>
+        </div>
+        <div class="admin-topbar__right">
+          <span class="admin-user"><span class="admin-user__dot" aria-hidden="true"></span>
+            <span data-user-email>—</span></span>
+        </div>
+      </header>
+
+      <main class="admin-content">
+
+        <section class="panel">
+          <div class="toolbar">
+            <div class="field" style="min-width:220px;flex:1 1 240px">
+              <label class="sr-only" for="filter-search">Search articles</label>
+              <input class="input" id="filter-search" type="search" placeholder="Search title or slug" data-filter-search>
+            </div>
+            <div class="field" style="min-width:150px">
+              <label class="sr-only" for="filter-status">Status</label>
+              <select class="select" id="filter-status" data-filter-status>
+                <option value="">All statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div class="field" style="min-width:170px">
+              <label class="sr-only" for="filter-category">Category</label>
+              <select class="select" id="filter-category" data-filter-category>
+                <option value="">All categories</option>
+              </select>
+            </div>
+            <span class="toolbar__spacer"></span>
+            <a class="btn btn--sm btn--primary" href="/admin/article-editor.html">New article</a>
+          </div>
+          <div class="panel__body panel__body--flush" data-articles-table>
+            <p style="padding:1.5rem;color:var(--ink-dim)">Loading…</p>
+          </div>
+        </section>
+    
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/markdown.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/vendor/supabase.js"></script>
+  <script src="/assets/js/supabase.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/admin-articles.js" defer></script>
+</body>
+</html>

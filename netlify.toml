@@ -1,0 +1,210 @@
+# =============================================================================
+# DHEYA ABBAS — Netlify configuration
+# Static site. No build command, no Node server, no serverless dependency.
+# =============================================================================
+
+[build]
+  # Only public/ is deployed. database/, docs/, tools/ and build/ live beside it
+  # in the repository and are never uploaded, so their SQL and guides cannot be
+  # fetched from the live domain.
+  publish = "public"
+  command = ""
+
+# ---------------------------------------------------------------------------
+# Pretty URLs: /about  →  /about.html,  /ar/about  →  /ar/about.html
+# ---------------------------------------------------------------------------
+[build.processing]
+  skip_processing = true
+
+# Security headers ----------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+    # Deliberately NOT includeSubDomains and NOT preload yet: both are'
+    # hard to undo and would affect every subdomain of dheyaabbas.sbs.
+    # Enable them only when you control and force HTTPS on all subdomains.
+    Strict-Transport-Security = "max-age=31536000"
+    # Supabase endpoints are added to connect-src below; adjust the project ref
+    # if you use a different Supabase host.
+    Content-Security-Policy = """
+      default-src 'self';
+      base-uri 'self';
+      form-action 'self';
+      img-src 'self' data: blob: https://*.supabase.co https://pagead2.googlesyndication.com https://*.googleusercontent.com;
+      script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com 'unsafe-inline';
+      style-src 'self' 'unsafe-inline';
+      font-src 'self';
+      connect-src 'self' https://*.supabase.co wss://*.supabase.co https://pagead2.googlesyndication.com;
+      frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com;
+      object-src 'none';
+      upgrade-insecure-requests;
+    """
+
+# Long cache for fingerprinted-free but static-heavy folders
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-store"
+
+# ---------------------------------------------------------------------------
+# Redirects
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/admin/login"
+  to = "/admin/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+# Clean URLs for the public pages (keeps the .html files as the source of truth)
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/articles"
+  to = "/articles.html"
+  status = 200
+
+[[redirects]]
+  from = "/article"
+  to = "/article.html"
+  status = 200
+
+[[redirects]]
+  from = "/projects"
+  to = "/projects.html"
+  status = 200
+
+[[redirects]]
+  from = "/project"
+  to = "/project.html"
+  status = 200
+
+[[redirects]]
+  from = "/categories"
+  to = "/categories.html"
+  status = 200
+
+[[redirects]]
+  from = "/search"
+  to = "/search.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/cookies"
+  to = "/cookies.html"
+  status = 200
+
+# Arabic mirrors
+[[redirects]]
+  from = "/ar/about"
+  to = "/ar/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/articles"
+  to = "/ar/articles.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/article"
+  to = "/ar/article.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/projects"
+  to = "/ar/projects.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/project"
+  to = "/ar/project.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/categories"
+  to = "/ar/categories.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/search"
+  to = "/ar/search.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/contact"
+  to = "/ar/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/privacy"
+  to = "/ar/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/terms"
+  to = "/ar/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/ar/cookies"
+  to = "/ar/cookies.html"
+  status = 200
+
+# Trailing-slash normalisation for the Arabic root
+[[redirects]]
+  from = "/ar"
+  to = "/ar/"
+  status = 301
+
+# 404
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

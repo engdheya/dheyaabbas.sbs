@@ -1,0 +1,20 @@
+# DHEYA ABBAS
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.pyc
+.cache/
+node_modules/
+
+# Never commit local secrets or dumps of the database
+.env
+.env.*
+*.dump
+*.backup
+service_role*
+
+# Optional: if you prefer to keep your Supabase project URL and anon key out of
+# git, uncomment the next line and fill the file in on the deploy machine.
+# It is a public value (RLS guards the data), so committing it is also fine.
+# public/assets/js/config.js

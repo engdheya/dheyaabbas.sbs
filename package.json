@@ -1,0 +1,14 @@
+{
+  "name": "dheyaabbas-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Bilingual personal technology platform. Static front end + Supabase + Netlify.",
+  "scripts": {
+    "db:test": "node tools/test_database.mjs",
+    "test:site": "python3 tools/test_site.py",
+    "test:admin": "python3 tools/test_admin.py"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}

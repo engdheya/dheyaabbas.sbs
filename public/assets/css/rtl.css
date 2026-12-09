@@ -1,0 +1,113 @@
+/* ==========================================================================
+   DHEYA ABBAS — rtl.css
+   Loaded only on Arabic pages (dir="rtl"). Most of the layout uses logical
+   properties, so this file handles typographic and directional fine-tuning.
+   ========================================================================== */
+
+[dir="rtl"] body,
+body.is-ar {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+/* Arabic does not use letter-spacing: reset it everywhere it was used */
+[dir="rtl"] .brand,
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .label,
+[dir="rtl"] .post-row__meta,
+[dir="rtl"] .card__meta,
+[dir="rtl"] .footer-grid h2,
+[dir="rtl"] .footer-grid h3,
+[dir="rtl"] .article-side h2,
+[dir="rtl"] .ad__label,
+[dir="rtl"] .ad__advertiser,
+[dir="rtl"] .hero__aside dt,
+[dir="rtl"] .lang-switch,
+[dir="rtl"] .project-row__index {
+  letter-spacing: 0;
+}
+
+/* Arabic display sizes: the serif is Latin-only, so use Plex Arabic Semibold */
+[dir="rtl"] .display {
+  font-family: var(--font-arabic);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.32;
+}
+
+[dir="rtl"] .prose {
+  line-height: 1.95;
+  font-size: 1.0625rem;
+}
+[dir="rtl"] .prose h2 { font-size: 1.45rem; }
+[dir="rtl"] .prose h3 { font-size: 1.15rem; }
+[dir="rtl"] .prose em { font-style: normal; }
+[dir="rtl"] .prose blockquote { font-style: normal; }
+
+/* Latin fragments inside Arabic text keep the Latin face */
+[dir="rtl"] code,
+[dir="rtl"] pre,
+[dir="rtl"] .mono,
+[dir="rtl"] .tech-list li,
+[dir="rtl"] .url {
+  font-family: var(--font-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+[dir="rtl"] pre { display: block; direction: ltr; text-align: left; }
+
+/* Numbers and dates read left-to-right inside RTL flow */
+[dir="rtl"] .meta-line,
+[dir="rtl"] .cat-list__count,
+[dir="rtl"] .tnum {
+  unicode-bidi: isolate;
+}
+
+/* Directional affordances */
+[dir="rtl"] .arrow-link svg { transform: scaleX(-1); }
+[dir="rtl"] .arrow-link:hover svg { transform: scaleX(-1) translateX(3px); }
+
+/* The language switch shows the "other" language first on each side */
+[dir="rtl"] .lang-switch { direction: rtl; }
+
+/* Hero aside rule sits on the opposite edge automatically via logical props,
+   but the gradient direction needs mirroring */
+[dir="rtl"] .post-row:hover {
+  background: linear-gradient(270deg, var(--violet-wash), transparent 40%);
+}
+
+/* Punctuation spacing in Arabic UI copy */
+[dir="rtl"] .field > label,
+[dir="rtl"] .input,
+[dir="rtl"] .textarea,
+[dir="rtl"] .select {
+  text-align: right;
+}
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="url"],
+[dir="rtl"] input[type="password"] {
+  text-align: right;
+  direction: ltr;
+}
+[dir="rtl"] input[type="email"]::placeholder,
+[dir="rtl"] input[type="url"]::placeholder,
+[dir="rtl"] input[type="password"]::placeholder {
+  text-align: right;
+}
+
+/* Breadcrumbs separator */
+[dir="rtl"] .breadcrumbs { direction: rtl; }
+[dir="rtl"] .breadcrumbs span[aria-hidden] { transform: scaleX(-1); display: inline-block; }
+
+/* Lists */
+[dir="rtl"] .prose ul,
+[dir="rtl"] .prose ol { padding-inline-start: 1.4em; }
+
+/* Tables */
+[dir="rtl"] .prose table { text-align: right; }
+
+/* Admin shell mirrors automatically; only tabular columns need care */
+[dir="rtl"] .admin-table th,
+[dir="rtl"] .admin-table td { text-align: right; }
+[dir="rtl"] .admin-table .col-num { text-align: left; }

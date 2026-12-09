@@ -1,0 +1,14 @@
+{
+  "name": "Dheya Abbas",
+  "short_name": "D. Abbas",
+  "description": "A personal technical publication on software engineering, generative AI and applied systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    { "src": "/assets/images/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
