@@ -58,14 +58,18 @@
                    autocomplete="current-password" required minlength="8">
           </div>
 
+          <p class="tiny" style="margin:0;text-align:end">
+            <a href="/admin/reset-password/" style="color:var(--violet)">Forgot password?</a>
+          </p>
+
           <button class="btn btn--primary btn--block" type="submit">Sign in</button>
           <p class="form-status" data-form-status role="status" hidden></p>
         </form>
 
         <p class="login-foot">
           Sessions are stored in this browser only. If you have forgotten the password,
-          reset it from the Supabase dashboard (Authentication → Users) — see
-          <code>docs/ADMIN_SETUP.md</code> in the project files.
+          <a href="/admin/reset-password/">request a reset link</a> and we'll email you
+          instructions to set a new one.
         </p>
       </div>
     </main>

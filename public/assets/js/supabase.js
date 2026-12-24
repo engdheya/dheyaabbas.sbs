@@ -85,6 +85,24 @@
       });
     },
 
+    /** Emails a password-recovery link. `options.redirectTo` must be an allow-listed URL. */
+    resetPasswordForEmail: function (email, options) {
+      if (!configured) return Promise.reject(fail({ message: 'Supabase is not configured' }));
+      return client.auth.resetPasswordForEmail(email, options || {}).then(function (r) {
+        if (r.error) throw fail(r.error);
+        return true;
+      });
+    },
+
+    /** Updates the signed-in user — the reset page uses it to set a new password. */
+    updateUser: function (attributes) {
+      if (!configured) return Promise.reject(fail({ message: 'Supabase is not configured' }));
+      return client.auth.updateUser(attributes).then(function (r) {
+        if (r.error) throw fail(r.error);
+        return r.data;
+      });
+    },
+
     signOut: function () {
       if (!configured) return Promise.resolve();
       return client.auth.signOut();
