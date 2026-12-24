@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset password — DHEYA ABBAS Admin</title>
+  <meta name="description" content="Set a new password for the dheyaabbas.sbs administration area.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0C1320">
+
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="login-shell">
+    <aside class="login-aside">
+      <div>
+        <a class="brand" href="/">
+          <svg class="brand__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="12" y1="2.5" x2="12" y2="21.5" stroke-width="1.2"/>
+            <path d="M12 5.5 20.5 21.5M12 5.5 3.5 21.5" stroke-width="1.2"/>
+            <circle cx="12" cy="9.5" r="2.4" stroke-width="1.2"/>
+          </svg>
+          <span>DHEYA ABBAS</span>
+        </a>
+      </div>
+
+      <div>
+        <p class="eyebrow">Administration</p>
+        <h1 class="mt-4">The publishing desk.</h1>
+        <p>This area manages articles, projects, advertisements and messages for
+          dheyaabbas.sbs. Access is restricted to the site owner's authenticated
+          account, enforced by Supabase Auth and database row-level security.</p>
+      </div>
+
+      <p class="tiny faint" style="margin:0">
+        Not the owner? <a href="/" style="color:var(--violet)">Return to the website</a>.
+      </p>
+    </aside>
+
+    <main class="login-main">
+      <div class="login-box">
+        <!-- Mode 1 — request a reset link (the default until a recovery session exists) -->
+        <h2 data-when="request">Reset password</h2>
+        <p data-when="request">Enter the administrator account email and we'll send
+          you a link to set a new password.</p>
+
+        <form class="form" data-when="request" data-request-form novalidate>
+          <div class="field">
+            <label for="reset-email">Email</label>
+            <input class="input" id="reset-email" name="email" type="email" autocomplete="username"
+                   required inputmode="email" spellcheck="false">
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Send reset link</button>
+          <p class="form-status" data-form-status role="status" hidden></p>
+        </form>
+
+        <p class="login-foot" data-when="request">
+          Remembered it? <a href="/admin/login/">Back to sign in</a>.
+        </p>
+
+        <!-- Mode 2 — the emailed link lands here with a recovery session -->
+        <h2 data-when="update" hidden>Set a new password</h2>
+        <p data-when="update" hidden>Choose a new password for the administrator account.</p>
+
+        <form class="form" data-when="update" data-update-form novalidate hidden>
+          <div class="field">
+            <label for="new-password">New password</label>
+            <input class="input" id="new-password" name="password" type="password"
+                   autocomplete="new-password" required minlength="8">
+          </div>
+          <div class="field">
+            <label for="confirm-password">Confirm new password</label>
+            <input class="input" id="confirm-password" name="password_confirm" type="password"
+                   autocomplete="new-password" required minlength="8">
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Set new password</button>
+          <p class="form-status" data-form-status role="status" hidden></p>
+        </form>
+
+        <p class="login-foot" data-when="update" hidden>
+          <a href="/admin/login/">Back to sign in</a>.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/markdown.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/vendor/supabase.js"></script>
+  <script src="/assets/js/supabase.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/admin-password-reset.js" defer></script>
+</body>
+</html>
