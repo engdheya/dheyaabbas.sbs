@@ -244,6 +244,7 @@ def head(lang, title, description, canonical_path, extra_head="", canonical_base
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
   <meta name="theme-color" content="#101827">
+  <meta name="google-adsense-account" content="ca-pub-4747445000876681">
 
   <link rel="preload" href="/assets/fonts/Inter-300-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   {'<link rel="preload" href="/assets/fonts/IBMPlexSansArabic-400-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>' if lang == 'ar' else ''}
