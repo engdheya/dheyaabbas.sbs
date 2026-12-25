@@ -124,6 +124,13 @@
   .share-row { gap: 0.35rem; }
 }
 
+/* ---- ≤ 360px: keep the header row inside the viewport ----------------- */
+@media (max-width: 360px) {
+  .site-header__inner { gap: var(--sp-3); }
+  .header-actions { gap: var(--sp-2); }
+  .lang-switch a, .lang-switch span { padding-inline: 0.45rem; }
+}
+
 /* ---- Very large screens ------------------------------------------------ */
 @media (min-width: 1440px) {
   :root { --wrap: 1240px; }

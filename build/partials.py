@@ -267,7 +267,7 @@ SCRIPTS_COMMON = """  <script src="/assets/js/config.js"></script>
   <script src="/assets/js/ui.js"></script>
   <script src="/assets/js/settings.js"></script>"""
 
-SCRIPTS_APP = """  <script src="/assets/js/vendor/supabase.js" defer></script>
+SCRIPTS_APP = """  <script src="/assets/js/vendor/supabase.js"></script>
   <script src="/assets/js/preview-data.js"></script>
   <script src="/assets/js/supabase.js"></script>
   <script src="/assets/js/advertisements.js"></script>"""
