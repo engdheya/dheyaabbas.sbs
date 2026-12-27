@@ -278,8 +278,10 @@
                 esc(ui.categoryName(article.category)) + '</dd></div>' : '') +
               '<div><dt class="faint">' + esc(t('article.readTime')) + '</dt><dd style="margin:0">' +
                 article.reading_time_minutes + ' ' + esc(t('common.minutes')) + '</dd></div>' +
-              '<div><dt class="faint">' + esc(t('article.views')) + '</dt><dd style="margin:0" class="tnum">' +
-                '<span data-view-total>' + esc(t('article.viewsPending')) + '</span></dd></div>' +
+              // Rendered hidden: it is only revealed once the database counter
+              // returns a real total. See the registerView call below.
+              '<div data-view-stat hidden><dt class="faint">' + esc(t('article.views')) + '</dt><dd style="margin:0" class="tnum">' +
+                '<span data-view-total></span></dd></div>' +
             '</dl>' +
           '</div>' +
           '<div class="ad-slot ad-slot--sidebar" data-ad="sidebar" hidden></div>' +
@@ -307,19 +309,24 @@
     renderAdBottom();
     ui.initReveal();
 
-    // Views are a bounded, deduplicated estimate from the database, never a
-    // trusted analytics figure. If the read fails the label stays explicit.
+    // Views are a real count of rows in article_view_events, produced by the
+    // database counter (one row per visitor per day). Nothing is estimated and
+    // no placeholder figure is ever shown: if the counter returns no positive
+    // number — zero, null, or a failed call — the whole row is removed from the
+    // page instead of displaying "0", a dash or a fixed value.
     db.registerView(slug).then(function (total) {
+      var row = document.querySelector('[data-view-stat]');
       var el = document.querySelector('[data-view-total]');
-      if (!el) return;
+      if (!row || !el) return;
       if (typeof total === 'number' && total > 0) {
         el.textContent = total.toLocaleString(lang === 'ar' ? 'ar' : 'en-GB');
+        row.hidden = false;
       } else {
-        el.textContent = t('article.viewsUnavailable');
+        row.remove();
       }
     }).catch(function () {
-      var el = document.querySelector('[data-view-total]');
-      if (el) el.textContent = t('article.viewsUnavailable');
+      var row = document.querySelector('[data-view-stat]');
+      if (row) row.remove();
     });
   }
 

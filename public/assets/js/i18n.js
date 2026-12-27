@@ -57,9 +57,7 @@
       'article.details': 'Details',
       'article.category': 'Category',
       'article.readTime': 'Reading time',
-      'article.views': 'Views (estimate)',
-      'article.viewsPending': 'counting…',
-      'article.viewsUnavailable': 'not available',
+      'article.views': 'Views',
       'article.layoutSampleNote': 'Layout sample — this is placeholder text used because the content library is not connected. It is a draft, not a published article, and it is not the owner\'s writing.',
       'article.layoutSampleTitle': 'Layout sample',
 
@@ -161,9 +159,7 @@
       'article.details': 'التفاصيل',
       'article.category': 'التصنيف',
       'article.readTime': 'وقت القراءة',
-      'article.views': 'المشاهدات (تقديرية)',
-      'article.viewsPending': 'جارٍ الحساب…',
-      'article.viewsUnavailable': 'غير متاحة',
+      'article.views': 'المشاهدات',
       'article.layoutSampleNote': 'نموذج تخطيط — هذا نص تجريبي يُستخدم لأن مكتبة المحتوى غير موصولة. وهو مسودة وليس مقالاً منشوراً، وليس من كتابة صاحب الموقع.',
       'article.layoutSampleTitle': 'نموذج تخطيط',
 
