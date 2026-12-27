@@ -18,3 +18,7 @@ service_role*
 # git, uncomment the next line and fill the file in on the deploy machine.
 # It is a public value (RLS guards the data), so committing it is also fine.
 # public/assets/js/config.js
+
+# Local edge-function test harness output
+tools/__pycache__/
+.tmp-edge-test/

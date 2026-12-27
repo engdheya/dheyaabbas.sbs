@@ -13,6 +13,7 @@ Usage:
 Without credentials it writes the static page list only.
 """
 import argparse
+from datetime import datetime, timezone
 import os
 import sys
 import urllib.parse
@@ -87,8 +88,14 @@ def main():
 
     if args.url and args.anon:
         try:
+            # Belt and braces: RLS already hides drafts, future-dated and
+            # starter-example rows from the anon key; filter again explicitly so
+            # the sitemap can never list anything a visitor cannot open.
+            now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             articles = fetch(args.url, args.anon, "articles",
                              {"select": "slug,published_at", "status": "eq.published",
+                              "published_at": f"lte.{now_iso}",
+                              "is_starter_example": "eq.false",
                               "order": "published_at.desc"})
             projects = fetch(args.url, args.anon, "projects",
                              {"select": "slug,project_date", "is_published": "eq.true"})

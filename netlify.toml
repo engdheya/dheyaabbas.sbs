@@ -73,6 +73,31 @@
     Cache-Control = "no-store"
 
 # ---------------------------------------------------------------------------
+# Edge Function — per-article SEO / social-preview tags
+# Injects the real title, description, canonical, Open Graph, Twitter and
+# BlogPosting JSON-LD into the FIRST HTML response for an article URL, so
+# crawlers that never run JavaScript (WhatsApp, Telegram, Facebook, X) get
+# the correct data. Source: netlify/edge-functions/article-meta.ts
+# It rewrites <head> only; the page body, scripts and design are untouched.
+# ---------------------------------------------------------------------------
+[[edge_functions]]
+  path = "/article.html"
+  function = "article-meta"
+
+[[edge_functions]]
+  path = "/ar/article.html"
+  function = "article-meta"
+
+# The clean-URL aliases declared further below (/article, /ar/article)
+[[edge_functions]]
+  path = "/article"
+  function = "article-meta"
+
+[[edge_functions]]
+  path = "/ar/article"
+  function = "article-meta"
+
+# ---------------------------------------------------------------------------
 # Redirects
 # ---------------------------------------------------------------------------
 [[redirects]]
