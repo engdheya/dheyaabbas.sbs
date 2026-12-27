@@ -30,16 +30,19 @@
     Strict-Transport-Security = "max-age=31536000"
     # Supabase endpoints are added to connect-src below; adjust the project ref
     # if you use a different Supabase host.
+    # Google Tag Manager (GTM-ND6XK3BM) and the Google Analytics tag it can
+    # load need their hosts in script/img/connect/frame-src, otherwise the
+    # browser blocks them and the container silently collects nothing.
     Content-Security-Policy = """
       default-src 'self';
       base-uri 'self';
       form-action 'self';
-      img-src 'self' data: blob: https://*.supabase.co https://pagead2.googlesyndication.com https://*.googleusercontent.com;
-      script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com 'unsafe-inline';
+      img-src 'self' data: blob: https://*.supabase.co https://pagead2.googlesyndication.com https://*.googleusercontent.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net;
+      script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com 'unsafe-inline';
       style-src 'self' 'unsafe-inline';
       font-src 'self';
-      connect-src 'self' https://*.supabase.co wss://*.supabase.co https://pagead2.googlesyndication.com;
-      frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com;
+      connect-src 'self' https://*.supabase.co wss://*.supabase.co https://pagead2.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net;
+      frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://www.googletagmanager.com;
       object-src 'none';
       upgrade-insecure-requests;
     """
