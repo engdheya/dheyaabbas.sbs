@@ -182,6 +182,34 @@ function buildSeoHead(article, lang, slug) {
   };
   var ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
 
+  // BreadcrumbList — same trail the page shows, so Google can render it.
+  var crumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: isAr ? "الرئيسية" : "Home",
+        item: SITE_URL + (isAr ? "/ar/" : "/"),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: isAr ? "المقالات" : "Articles",
+        item: SITE_URL + (isAr ? "/ar/articles.html" : "/articles.html"),
+      },
+      { "@type": "ListItem", position: 3, name: title, item: canonical },
+    ],
+  };
+  var crumbJson = JSON.stringify(crumbLd).replace(/</g, "\\u003c");
+
+  // Only real covers are worth preloading; the fallback card is tiny.
+  var isRealCover = image !== SITE_URL + FALLBACK_IMAGE_PATH;
+  var imageOrigin = (function () {
+    try { return new URL(image).origin; } catch (_) { return ""; }
+  })();
+
   return [
     "<title>" + esc(title) + " — " + (isAr ? "ضياء عباس" : "Dheya Abbas") + "</title>",
     '<meta name="description" content="' + esc(excerpt) + '">',
@@ -211,9 +239,14 @@ function buildSeoHead(article, lang, slug) {
     '<meta name="twitter:description" content="' + esc(excerpt) + '">',
     '<meta name="twitter:image" content="' + esc(image) + '">',
     '<meta name="twitter:image:alt" content="' + esc(imageAlt) + '">',
+    // Large image previews in Google results, and a hint that this URL is indexable.
+    '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">',
+    isRealCover ? '<link rel="preload" as="image" href="' + esc(image) + '" fetchpriority="high">' : "",
+    isRealCover && imageOrigin ? '<link rel="preconnect" href="' + esc(imageOrigin) + '" crossorigin>' : "",
     // id="article-schema" is the id article.js looks for, so the browser code
     // updates THIS node instead of appending a second JSON-LD block.
     '<script type="application/ld+json" id="article-schema">' + ldJson + "</script>",
+    '<script type="application/ld+json" id="article-breadcrumbs">' + crumbJson + "</script>",
   ].filter(Boolean).join("\n  ");
 }
 

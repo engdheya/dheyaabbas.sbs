@@ -45,6 +45,7 @@
       'articles.count': '{n} articles',
       'articles.noMatch': 'No articles match this filter.',
 
+      'article.degradedNote': 'The article above was delivered by the server and is complete. The contents list, share buttons and related articles could not be loaded — reload to try again.',
       'article.notFoundTitle': 'Article not found',
       'article.notFoundBody': 'This article may have been unpublished, moved, or the link may be incorrect.',
       'article.backToArticles': 'Back to all articles',
@@ -147,6 +148,7 @@
       'articles.count': '{n} مقالاً',
       'articles.noMatch': 'لا توجد مقالات مطابقة لهذا التصنيف.',
 
+      'article.degradedNote': 'نص المقال أعلاه وصل كاملاً من الخادم. تعذّر تحميل فهرس المحتويات وأزرار المشاركة والمقالات ذات الصلة — أعد التحميل للمحاولة مرة أخرى.',
       'article.notFoundTitle': 'المقال غير موجود',
       'article.notFoundBody': 'قد يكون هذا المقال غير منشور أو نُقل، أو قد يكون الرابط غير صحيح.',
       'article.backToArticles': 'العودة إلى كل المقالات',

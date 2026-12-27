@@ -140,6 +140,24 @@ if (!single && !servePort) {
     void word;
   }
 
+  // Rich results: BreadcrumbList, robots directives, cover preload
+  {
+    const { body } = await run("/ar/article.html?slug=free-ai-tools-2027");
+    const crumb = body.match(/<script type="application\/ld\+json" id="article-breadcrumbs">([\s\S]*?)<\/script>/);
+    let parsed = null;
+    try { parsed = crumb ? JSON.parse(crumb[1]) : null; } catch (_) {}
+    check("breadcrumbs: JSON-LD present", !!crumb);
+    check("breadcrumbs: valid BreadcrumbList with 3 items",
+      parsed && parsed["@type"] === "BreadcrumbList" && parsed.itemListElement.length === 3,
+      parsed ? parsed.itemListElement.map(i => i.name).join(" > ") : "n/a");
+    check("breadcrumbs: last item points at the canonical article URL",
+      parsed && parsed.itemListElement[2].item === "https://dheyaabbas.sbs/ar/article.html?slug=free-ai-tools-2027");
+    check("robots: indexable with large image preview",
+      /<meta name="robots" content="[^"]*index[^"]*max-image-preview:large/.test(body));
+    check("performance: cover image preloaded", /<link rel="preload" as="image" href="[^"]*cover\.jpg"/.test(body));
+    check("performance: storage origin preconnected", /<link rel="preconnect" href="https:\/\/[^"]*supabase\.co"/.test(body));
+  }
+
   // Article BODY must be in the first HTML response (no JavaScript needed)
   {
     const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");

@@ -843,6 +843,9 @@ body.is-ar .article-side h2 { letter-spacing: 0.02em; font-size: var(--fs-200); 
 .prose th { background: var(--bg-raised); font-weight: 600; font-size: var(--fs-200); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-dim); }
 .prose hr { margin-block: 2.2em; }
 .prose img { border-radius: var(--radius); border: 1px solid var(--line); }
+/* Long URLs / unbreakable tokens in article text must never widen the page on
+   narrow screens (they used to push the document ~36px past the viewport). */
+.prose p, .prose li, .prose th, .prose td { overflow-wrap: anywhere; }
 
 /* Inline tables written in static pages get the same scroll behaviour */
 .prose > table { display: block; overflow-x: auto; min-width: 0; }

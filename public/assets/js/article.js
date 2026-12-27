@@ -82,6 +82,38 @@
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(data);
+
+    // BreadcrumbList is also rendered by the edge function (id
+    // "article-breadcrumbs"). Update that node instead of adding a second one.
+    var crumbs = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem', position: 1,
+          name: lang === 'ar' ? 'الرئيسية' : 'Home',
+          item: ui.absolute('/' + (lang === 'ar' ? 'ar/' : ''))
+        },
+        {
+          '@type': 'ListItem', position: 2,
+          name: t('articles.title'),
+          item: ui.absolute('/' + (lang === 'ar' ? 'ar/' : '') + 'articles.html')
+        },
+        {
+          '@type': 'ListItem', position: 3,
+          name: D.i18n.pick('title', article),
+          item: url
+        }
+      ]
+    };
+    var crumbScript = document.getElementById('article-breadcrumbs');
+    if (!crumbScript) {
+      crumbScript = document.createElement('script');
+      crumbScript.type = 'application/ld+json';
+      crumbScript.id = 'article-breadcrumbs';
+      document.head.appendChild(crumbScript);
+    }
+    crumbScript.textContent = JSON.stringify(crumbs);
   }
 
   function renderToc(headings, container) {
@@ -187,6 +219,21 @@
     });
   }
 
+  /**
+   * The server already delivered the full article. Only the optional extras
+   * (contents list, share buttons, related posts) depend on the database, so a
+   * failure must never replace readable text with an error screen.
+   */
+  function markDegraded(main) {
+    if (main.querySelector('[data-degraded]')) return;
+    var box = document.createElement('div');
+    box.className = 'wrap';
+    box.setAttribute('data-degraded', '');
+    box.innerHTML = '<p class="form-status small" data-state="info" role="status">' +
+      esc(t('article.degradedNote')) + '</p>';
+    main.insertBefore(box, main.firstChild);
+  }
+
   function init() {
     var main = document.querySelector('[data-article]');
     if (!main) return;
@@ -194,7 +241,11 @@
     var slug = new URLSearchParams(location.search).get('slug');
     if (!slug) { showNotFound(main); return; }
 
-    main.innerHTML = ui.skeleton(6, true);
+    // Detect the server-rendered body (Netlify Edge Function) and never blank
+    // it while the enhancement request is in flight: on a slow or blocked
+    // network the reader keeps the full article instead of a loading skeleton.
+    var serverRendered = !!main.querySelector('[data-article-prose]');
+    if (!serverRendered) main.innerHTML = ui.skeleton(6, true);
 
     db.getArticleBySlug(slug)
       .then(function (article) {
@@ -210,6 +261,7 @@
       })
       .catch(function (err) {
         console.warn('[dheya] article load failed', err);
+        if (serverRendered) { markDegraded(main); return; }
         ui.errorState(main, init);
       });
   }
