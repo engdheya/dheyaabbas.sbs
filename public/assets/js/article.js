@@ -62,8 +62,7 @@
       author: {
         '@type': 'Person',
         name: lang === 'ar' ? 'ضياء عباس' : 'Dheya Abbas',
-        url: ui.absolute('/' + (lang === 'ar' ? 'ar/' : '') + 'about.html'),
-        sameAs: ['https://github.com/engdheya']
+        url: ui.absolute('/' + (lang === 'ar' ? 'ar/' : '') + 'about.html')
       },
       publisher: {
         '@type': 'Person',

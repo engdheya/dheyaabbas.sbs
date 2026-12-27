@@ -49,7 +49,7 @@
         '<input class="input" id="p-tech" name="tech_stack" type="text" value="' + esc((p.tech_stack || []).join(', ')) + '"></div>' +
       '<div class="form-row">' +
         '<div class="field"><label for="p-github">GitHub URL</label>' +
-          '<input class="input" id="p-github" name="github_url" type="url" placeholder="https://github.com/engdheya/…" value="' + esc(p.github_url || '') + '">' +
+          '<input class="input" id="p-github" name="github_url" type="url" placeholder="https://github.com/…" value="' + esc(p.github_url || '') + '">' +
           '<p class="field__hint">Leave empty if the repository is not public.</p></div>' +
         '<div class="field"><label for="p-live">Live URL</label>' +
           '<input class="input" id="p-live" name="live_url" type="url" placeholder="https://…" value="' + esc(p.live_url || '') + '">' +

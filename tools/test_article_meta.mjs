@@ -140,6 +140,27 @@ if (!single && !servePort) {
     void word;
   }
 
+  // Article BODY must be in the first HTML response (no JavaScript needed)
+  {
+    const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    for (const [slug, lang, needle] of [
+      ["10-signs-of-phishing-links", "ar", "علامات"],
+      ["10-signs-of-phishing-links", "en", "phishing"],
+      ["free-ai-tools-2027", "ar", "Perplexity"],
+    ]) {
+      const { body } = await run(`/${lang === "ar" ? "ar/" : ""}article.html?slug=${slug}`);
+      const text = strip(body.split("<body", 2)[1] || "");
+      const words = text.trim().split(/\s+/).length;
+      check(`[${lang}/${slug}] body text in initial HTML (>400 words)`, words > 400, words + " words");
+      check(`[${lang}/${slug}] contains article wording`, text.includes(needle));
+      check(`[${lang}/${slug}] rendered inside data-article`, /<div[^>]*data-article[^>]*>[\s\S]*data-article-prose/.test(body));
+      check(`[${lang}/${slug}] single <h1> in the markup`, (body.match(/<h1[\s>]/g) || []).length === 1);
+    }
+    // the HTML must stay well formed around the injection point
+    const { body } = await run("/ar/article.html?slug=free-ai-tools-2027");
+    check("injection keeps the page structure (scripts + footer intact)", body.includes("/assets/js/article.js") && body.includes("</footer>") && body.includes("</body>") && body.includes("</html>"));
+  }
+
   // WebP cover (article #2): social scrapers refuse WebP, so the branded PNG
   // card must lead and the cover may follow as a second candidate.
   {

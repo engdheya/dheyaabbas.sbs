@@ -175,7 +175,6 @@ function buildSeoHead(article, lang, slug) {
       "@type": "Person",
       name: isAr ? "ضياء عباس" : "Dheya Abbas",
       url: SITE_URL + (isAr ? "/ar/about.html" : "/about.html"),
-      sameAs: ["https://github.com/engdheya"],
     },
     publisher: { "@type": "Person", name: isAr ? "ضياء عباس" : "Dheya Abbas" },
     articleSection: category || undefined,
@@ -248,6 +247,214 @@ function injectHead(html, headMarkup) {
   return headMarkup + html;
 }
 
+
+/* ==========================================================================
+   Markdown → HTML for the first server response
+   --------------------------------------------------------------------------
+   A compact mirror of public/assets/js/markdown.js so the article body exists
+   in the HTML that reaches crawlers and no-JavaScript readers. Same rules:
+   the safe subset only (headings shift one level because <h1> is the page
+   title), link protocols validated, everything escaped. The browser script
+   still re-renders the article exactly as before — this is the fallback that
+   also happens to be what search engines index first.
+   ========================================================================== */
+
+var MD_ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+
+function mdEscape(s) {
+  return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) { return MD_ESC[c]; });
+}
+
+function mdSafeUrl(url) {
+  var u = String(url || "").trim();
+  if (/^(https?:|mailto:)/i.test(u)) return mdEscape(u);
+  if (/^\/(?!\/)/.test(u) || /^#/.test(u)) return mdEscape(u);
+  return "#";
+}
+
+function mdInline(text) {
+  var out = mdEscape(text);
+  var stash = [];
+  function keep(html) { stash.push(html); return "\u0000" + (stash.length - 1) + "\u0000"; }
+
+  out = out.replace(/`([^`]+)`/g, function (_, code) { return keep("<code>" + code + "</code>"); });
+  // images: ![alt](src)  — &quot; because the text is already escaped
+  out = out.replace(/!\[([^\]]*)\]\(([^)\s]+?)(?:\s+&quot;([^&]*)&quot;)?\)/g, function (_, alt, src, title) {
+    return keep('<img src="' + mdSafeUrl(src.replace(/&amp;/g, "&")) + '" alt="' + alt + '"' +
+      (title ? ' title="' + title + '"' : "") + ' loading="lazy" decoding="async">');
+  });
+  out = out.replace(/\[([^\]]+)\]\(([^)\s]+?)(?:\s+&quot;([^&]*)&quot;)?\)/g, function (_, txt, href, title) {
+    var url = mdSafeUrl(href.replace(/&amp;/g, "&"));
+    var ext = /^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return keep('<a href="' + url + '"' + (title ? ' title="' + title + '"' : "") + ext + ">" + txt + "</a>");
+  });
+  out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+  out = out.replace(/\u0000(\d+)\u0000/g, function (_, i) { return stash[+i]; });
+  return out;
+}
+
+function mdRender(src) {
+  var lines = String(src || "").replace(/\r\n?/g, "\n").split("\n");
+  var html = [];
+  var para = [];
+  var i = 0;
+
+  function flushPara() {
+    if (!para.length) return;
+    html.push("<p>" + mdInline(para.join(" ")) + "</p>");
+    para = [];
+  }
+
+  while (i < lines.length) {
+    var line = lines[i];
+
+    if (!line.trim()) { flushPara(); i++; continue; }
+
+    var fence = line.match(/^```(\w*)\s*$/);
+    if (fence) {
+      flushPara();
+      var lang = fence[1], code = [];
+      i++;
+      while (i < lines.length && !/^```\s*$/.test(lines[i])) { code.push(lines[i]); i++; }
+      i++;
+      html.push("<pre><code" + (lang ? ' class="language-' + mdEscape(lang) + '"' : "") + ">" +
+        mdEscape(code.join("\n")) + "</code></pre>");
+      continue;
+    }
+
+    var h = line.match(/^(#{1,4})\s+(.*)$/);
+    if (h) {
+      flushPara();
+      var level = h[1].length + 1; // # → h2: <h1> belongs to the page
+      if (level > 4) level = 4;
+      html.push("<h" + level + ">" + mdInline(h[2].trim()) + "</h" + level + ">");
+      i++; continue;
+    }
+
+    if (/^\s*([-*_])\1{2,}\s*$/.test(line)) { flushPara(); html.push("<hr>"); i++; continue; }
+
+    if (/^\s*>\s?/.test(line)) {
+      flushPara();
+      var quote = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) { quote.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
+      html.push("<blockquote><p>" + quote.map(mdInline).join("<br>") + "</p></blockquote>");
+      continue;
+    }
+
+    if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+      flushPara();
+      var cells = function (l) { return l.trim().replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); }); };
+      var head = cells(line), body = [];
+      i += 2;
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { body.push(cells(lines[i])); i++; }
+      html.push('<div class="table-scroll"><table><thead><tr>' +
+        head.map(function (c) { return "<th>" + mdInline(c) + "</th>"; }).join("") +
+        "</tr></thead><tbody>" +
+        body.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + mdInline(c) + "</td>"; }).join("") + "</tr>"; }).join("") +
+        "</tbody></table></div>");
+      continue;
+    }
+
+    var ul = line.match(/^\s*[-*+]\s+(.*)$/);
+    var ol = line.match(/^\s*(\d+)[.)]\s+(.*)$/);
+    if (ul || ol) {
+      flushPara();
+      var ordered = !!ol, items = [];
+      while (i < lines.length) {
+        var m = ordered ? lines[i].match(/^\s*(\d+)[.)]\s+(.*)$/) : lines[i].match(/^\s*[-*+]\s+(.*)$/);
+        if (m) { items.push(ordered ? m[2] : m[1]); i++; }
+        else if (lines[i].trim() && /^\s{2,}/.test(lines[i])) { items[items.length - 1] += " " + lines[i].trim(); i++; }
+        else break;
+      }
+      var tag = ordered ? "ol" : "ul";
+      html.push("<" + tag + ">" + items.map(function (t) { return "<li>" + mdInline(t) + "</li>"; }).join("") + "</" + tag + ">");
+      continue;
+    }
+
+    para.push(line.trim());
+    i++;
+  }
+  flushPara();
+  return html.join("\n");
+}
+
+/* -------------------------------------------------- server-rendered article */
+
+var SR_LABELS = {
+  ar: { articles: "المقالات", by: "بقلم", minutes: "دقيقة قراءة", tags: "الوسوم", author: "ضياء عباس", locale: "ar" },
+  en: { articles: "Articles", by: "By", minutes: "min read", tags: "Tags", author: "Dheya Abbas", locale: "en-GB" },
+};
+
+function formatDate(iso, locale) {
+  if (!iso) return "";
+  try {
+    return new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric" }).format(new Date(iso));
+  } catch (_) { return String(iso).slice(0, 10); }
+}
+
+/**
+ * Server-rendered article body. article.js replaces this whole block as soon as
+ * the page hydrates, so nothing is duplicated in the live DOM; but search
+ * engines, social crawlers and readers without JavaScript get the full text.
+ */
+function buildArticleBody(article, lang, slug) {
+  var isAr = lang === "ar";
+  var L = isAr ? SR_LABELS.ar : SR_LABELS.en;
+  var title = (isAr ? article.title_ar : article.title_en) || article.title_en || article.title_ar || slug;
+  var excerpt = (isAr ? article.excerpt_ar : article.excerpt_en) || "";
+  var content = (isAr ? article.content_ar : article.content_en) || "";
+  var category = article.categories ? ((isAr ? article.categories.name_ar : article.categories.name_en) || article.categories.name_ar || article.categories.name_en) : null;
+  var cover = article.cover_image_url ? absoluteUrl(article.cover_image_url) : "";
+  var coverAlt = (isAr ? article.cover_image_alt_ar : article.cover_image_alt_en) || title;
+  var langPrefix = isAr ? "/ar" : "";
+
+  return [
+    '<div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb">' +
+      '<a href="' + langPrefix + '/articles.html">' + mdEscape(L.articles) + "</a>" +
+      '<span aria-hidden="true">/</span><span>' + mdEscape(title) + "</span></nav></div>",
+    '<header class="article-head"><div class="wrap wrap-narrow">' +
+      (category ? '<span class="eyebrow">' + mdEscape(category) + "</span>" : "") +
+      "<h1>" + mdEscape(title) + "</h1>" +
+      (excerpt ? '<p class="article-head__lede">' + mdEscape(excerpt) + "</p>" : "") +
+      '<div class="meta-line mt-5">' +
+        "<span>" + mdEscape(L.by) + " " + mdEscape(L.author) + "</span>" +
+        (article.published_at ? "<span>" + mdEscape(formatDate(article.published_at, L.locale)) + "</span>" : "") +
+        (article.reading_time_minutes ? "<span>" + article.reading_time_minutes + " " + mdEscape(L.minutes) + "</span>" : "") +
+      "</div></div></header>",
+    cover ? '<div class="wrap"><figure class="article-cover"><img src="' + mdEscape(cover) + '" alt="' +
+      mdEscape(coverAlt) + '" width="1500" height="640" fetchpriority="high" decoding="async"></figure></div>' : "",
+    '<div class="wrap"><div class="article-layout"><article>' +
+      '<div class="prose" data-article-prose>' + mdRender(content) + "</div>" +
+      '<footer class="article-footer"><p class="tiny faint">' + mdEscape(L.articles) + ": " +
+      mdEscape(category || L.tags) + "</p></footer>" +
+      "</article></div></div>",
+  ].filter(Boolean).join("\n");
+}
+
+/**
+ * Replace the placeholder inside <div data-article> with the rendered article.
+ * Depth-aware: finds the matching </div> of the container, so no orphan markup
+ * from the loading skeleton is left behind.
+ */
+function injectArticleBody(html, bodyMarkup) {
+  var open = /<div[^>]*\sdata-article(?:\s[^>]*)?>/i.exec(html);
+  if (!open) return html;
+  var start = open.index;
+  var afterOpen = start + open[0].length;
+  var depth = 1;
+  var re = /<div\b[^>]*>|<\/div\s*>/gi;
+  re.lastIndex = afterOpen;
+  var m;
+  while ((m = re.exec(html))) {
+    depth += m[0].charAt(1) === "/" ? -1 : 1;
+    if (depth === 0) {
+      return html.slice(0, start) + open[0] + "\n" + bodyMarkup + "\n</div>" + html.slice(m.index + m[0].length);
+    }
+  }
+  return html;
+}
+
 /* ---------------------------------------------------------------- handler */
 
 export default async function handler(request, context) {
@@ -290,8 +497,10 @@ export default async function handler(request, context) {
     return new Response(injectHead(stripSeoHead(html), buildNotFoundHead(lang)), { status: 404, headers: headers });
   }
 
-  return new Response(injectHead(stripSeoHead(html), buildSeoHead(article, lang, slug.trim())), { status: 200, headers: headers });
+  var page = injectHead(stripSeoHead(html), buildSeoHead(article, lang, slug.trim()));
+  page = injectArticleBody(page, buildArticleBody(article, lang, slug.trim()));
+  return new Response(page, { status: 200, headers: headers });
 }
 
 // Test helpers (harmless in production; used by tools/test_article_meta.mjs).
-export { buildSeoHead, pickImages, stripSeoHead, toPlainText, fetchArticle };
+export { buildSeoHead, buildArticleBody, mdRender, injectArticleBody, pickImages, stripSeoHead, toPlainText, fetchArticle };
