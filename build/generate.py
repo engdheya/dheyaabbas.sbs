@@ -112,7 +112,7 @@ def home(lang):
             <dl>
               <div>
                 <dt>Currently</dt>
-                <dd>Third-year Software Engineering student, Taiz University — Sa'eed Faculty of Engineering and IT.</dd>
+                <dd>Fourth-year Software Engineering student, Taiz University — Sa'eed Faculty of Engineering and IT.</dd>
               </div>
               <div>
                 <dt>Focus</dt>
@@ -199,7 +199,7 @@ def home(lang):
           <div class="about-strip__body">
             <span class="eyebrow">About</span>
             <h2 class="mt-4" style="font-size:var(--fs-700)">A student who takes the engineering part seriously.</h2>
-            <p class="mt-4">I am <strong>Dheya Abbas</strong>, a third-year Software Engineering student at
+            <p class="mt-4">I am <strong>Dheya Abbas</strong>, a fourth-year Software Engineering student at
               Taiz University, Sa'eed Faculty of Engineering and IT. I write about the decisions that shape
               software — requirements, boundaries, data integrity — and I build small systems to test what I
               read. This site is bilingual because the same idea should be readable in both languages.</p>
@@ -253,7 +253,7 @@ def home(lang):
             <dl>
               <div>
                 <dt>حالياً</dt>
-                <dd>طالب سنة ثالثة في هندسة البرمجيات، جامعة تعز — كلية السعيد للهندسة وتقنية المعلومات.</dd>
+                <dd>طالب سنة رابعة في هندسة البرمجيات، جامعة تعز — كلية السعيد للهندسة وتقنية المعلومات.</dd>
               </div>
               <div>
                 <dt>الاهتمام</dt>
@@ -340,14 +340,14 @@ def home(lang):
           <div class="about-strip__body">
             <span class="eyebrow">نبذة</span>
             <h2 class="mt-4" style="font-size:var(--fs-700)">طالب يأخذ الجزء الهندسي على محمل الجد.</h2>
-            <p class="mt-4">أنا <strong>ضياء عباس</strong>، طالب سنة ثالثة في هندسة البرمجيات بجامعة تعز،
+            <p class="mt-4">أنا <strong>ضياء عباس</strong>، طالب سنة رابعة في هندسة البرمجيات بجامعة تعز،
               كلية السعيد للهندسة وتقنية المعلومات. أكتب عن القرارات التي تصنع البرمجيات — المتطلبات،
               والحدود، وسلامة البيانات — وأبني أنظمة صغيرة لاختبار ما أقرأه. الموقع ثنائي اللغة لأن
               الفكرة نفسها تستحق أن تُقرأ باللغتين.</p>
             <p>لا شعارات عملاء في هذه الصفحة، ولا مسمّيات وظيفية مُختلقة، ولا أرقام لا أستطيع إثباتها.
               ما هنا هو ما هو موجود: مشاريع قليلة قيد التطوير، وكتابة تُراجَع كلما تعلمت شيئاً أفضل.</p>
             <ul class="fact-list">
-              <li><span>الدراسة</span><span>هندسة البرمجيات، السنة الثالثة</span></li>
+              <li><span>الدراسة</span><span>هندسة البرمجيات، السنة الرابعة</span></li>
               <li><span>الجامعة</span><span>جامعة تعز — كلية السعيد</span></li>
               <li><span>الاهتمامات</span><span>الذكاء التوليدي، المعمارية، الويب المتكامل</span></li>
               <li><span>اللغات</span><span>العربية (الأم)، الإنجليزية</span></li>
@@ -726,7 +726,7 @@ def about_page(lang):
     <section class="section">
       <div class="wrap wrap-narrow">
         <div class="prose">
-          <p class="lede">I am a third-year Software Engineering student at Taiz University,
+          <p class="lede">I am a fourth-year Software Engineering student at Taiz University,
             Sa'eed Faculty of Engineering and IT. This site is where I publish what I learn in a form
             that survives being reread.</p>
 
@@ -782,7 +782,7 @@ def about_page(lang):
         <ul class="fact-list mt-7">
           <li><span>Name</span><span>Dheya Abbas — ضياء عباس</span></li>
           <li><span>Field</span><span>Software Engineering</span></li>
-          <li><span>Year</span><span>Third year</span></li>
+          <li><span>Year</span><span>Fourth year</span></li>
           <li><span>University</span><span>Taiz University — Sa'eed Faculty of Engineering and IT</span></li>
           <li><span>Email</span><span><a class="text-link" href="mailto:eng.deay@gmail.com">eng.deay@gmail.com</a></span></li>
           <li><span>GitHub</span><span><a class="text-link" href="https://github.com/engdheya" target="_blank" rel="noopener noreferrer">github.com/engdheya</a></span></li>
@@ -803,7 +803,7 @@ def about_page(lang):
     <section class="section">
       <div class="wrap wrap-narrow">
         <div class="prose">
-          <p class="lede">أنا طالب سنة ثالثة في هندسة البرمجيات بجامعة تعز، كلية السعيد للهندسة
+          <p class="lede">أنا طالب سنة رابعة في هندسة البرمجيات بجامعة تعز، كلية السعيد للهندسة
             وتقنية المعلومات. هذا الموقع هو المكان الذي أنشر فيه ما أتعلمه بصيغة تصمد عند إعادة القراءة.</p>
 
           <h2>ما أفعله فعلاً</h2>
@@ -853,7 +853,7 @@ def about_page(lang):
         <ul class="fact-list mt-7">
           <li><span>الاسم</span><span>ضياء عباس — Dheya Abbas</span></li>
           <li><span>التخصص</span><span>هندسة البرمجيات</span></li>
-          <li><span>السنة</span><span>الثالثة</span></li>
+          <li><span>السنة</span><span>الرابعة</span></li>
           <li><span>الجامعة</span><span>جامعة تعز — كلية السعيد للهندسة وتقنية المعلومات</span></li>
           <li><span>البريد</span><span><a class="text-link" href="mailto:eng.deay@gmail.com">eng.deay@gmail.com</a></span></li>
           <li><span>GitHub</span><span><a class="text-link" href="https://github.com/engdheya" target="_blank" rel="noopener noreferrer">github.com/engdheya</a></span></li>
@@ -864,9 +864,9 @@ def about_page(lang):
     return page(
         lang, "about",
         "About — Dheya Abbas" if lang == "en" else "من أنا — ضياء عباس",
-        "Dheya Abbas is a third-year Software Engineering student at Taiz University, writing about "
+        "Dheya Abbas is a fourth-year Software Engineering student at Taiz University, writing about "
         "requirements engineering, architecture and applied AI." if lang == "en"
-        else "ضياء عباس، طالب هندسة برمجيات في السنة الثالثة بجامعة تعز، يكتب عن هندسة المتطلبات والمعمارية والذكاء الاصطناعي التطبيقي.",
+        else "ضياء عباس، طالب هندسة برمجيات في السنة الرابعة بجامعة تعز، يكتب عن هندسة المتطلبات والمعمارية والذكاء الاصطناعي التطبيقي.",
         u["about"], body,
         schema=PERSON_SCHEMA,
     )
